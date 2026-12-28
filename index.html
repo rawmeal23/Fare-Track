@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta name="description" content="FareTrack helps passengers understand and track their public transportation fares in the Philippines.">
+  <title>FareTrack — Know your fare.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement"><span class="announcement-dot"></span> PILOT AREA <strong>Los Baños, Laguna</strong><span class="announcement-divider">/</span> Tricycle tracking is the first service</div>
+  <header class="site-header">
+    <a class="brand" href="#" data-page="home" aria-label="FareTrack home">
+      <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 27.5 17.5 8l5.1 9.2 3-5.2L34 27.5H7Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 27.5h16M20 22v5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+      <span class="brand-word">faretrack<span>.</span></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#" data-page="home" class="nav-link active">Home</a>
+      <a href="#" data-page="fare" class="nav-link">Fare guide</a>
+      <a href="#" data-page="about" class="nav-link">About</a>
+    </nav>
+    <button class="header-cta" data-page="setup">Track a ride <span>↗</span></button>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+  </header>
+
+  <main>
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> A smarter way to commute</div>
+          <h1>Your ride.<br><em>Your route.</em><br>Your fare.</h1>
+          <p class="hero-description">A little more confidence on every trip. Track your tricycle journey and understand your fare, starting right here in Los Baños.</p>
+          <div class="hero-actions">
+            <button class="button button-dark" data-page="setup">Start a journey <span>↗</span></button>
+            <button class="text-button" data-page="fare">Explore the fare guide <span>→</span></button>
+          </div>
+          <div class="hero-footnote"><span class="live-dot"></span> Made for everyday journeys in the Philippines</div>
+        </div>
+        <div class="hero-art">
+          <div class="art-topline"><span>CALABARZON · PH</span><span>14°10' N / 121°14' E</span></div>
+          <div class="map-art">
+            <div class="map-label label-laguna">LAGUNA DE BAY</div>
+            <div class="map-label label-losbanos">LOS BAÑOS <span>●</span></div>
+            <div class="map-label label-makiling">MT. MAKILING</div>
+            <svg class="map-lines" viewBox="0 0 620 470" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M-20 350 C90 310 90 250 190 270 S300 340 390 250 510 180 650 210" />
+              <path d="M-20 390 C90 350 140 300 220 315 S330 370 420 280 520 230 650 250" />
+              <path d="M110 -20 C160 70 180 140 240 180 S350 220 380 300 420 390 470 500" />
+              <path d="M280 -20 C310 80 300 140 360 180 S450 220 500 300 550 390 610 470" />
+              <path d="M-20 120 C90 150 140 100 230 120 S390 160 470 110 570 80 650 120" />
+              <path d="M-20 170 C90 200 150 150 230 170 S390 210 470 160 570 130 650 170" />
+            </svg>
+            <div class="map-road road-one"></div><div class="map-road road-two"></div>
+            <div class="map-pin"><span class="pin-pulse"></span><span class="pin-core">✦</span></div>
+            <div class="map-note"><span class="note-icon">⌖</span><span><strong>Your starting point</strong><small>Los Baños, Laguna</small></span></div>
+            <div class="map-scale">0 ━━━━━ 1 KM</div>
+          </div>
+          <div class="art-bottomline"><span>LOCAL ROUTES, CLEARER FARES.</span><span>01 — 07</span></div>
+          <div class="sun-stamp">BIYAHE<br><b>NA!</b></div>
+        </div>
+      </div>
+
+      <section class="transport-section">
+        <div class="section-heading">
+          <div><div class="eyebrow">01 / CHOOSE YOUR RIDE</div><h2>Getting around,<br><em>made clearer.</em></h2></div>
+          <p>We're starting with the ride that keeps many Filipino communities moving. More transport options will follow.</p>
+        </div>
+        <div class="transport-grid">
+          <button class="transport-card available" data-page="setup">
+            <div class="transport-card-top"><span class="transport-number">01</span><span class="status status-live"><i></i> AVAILABLE</span></div>
+            <div class="transport-illustration trike-illustration"><svg viewBox="0 0 190 105" aria-hidden="true"><path d="M20 68h105l18-25h25l8 25h-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 66V43h57l23 23M91 43l9-17h34l14 17M103 26l-5-10h28l8 10M143 45h24" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="48" cy="75" r="13" fill="#fbfaf7" stroke="currentColor" stroke-width="3"/><circle cx="48" cy="75" r="4" fill="currentColor"/><circle cx="151" cy="75" r="13" fill="#fbfaf7" stroke="currentColor" stroke-width="3"/><circle cx="151" cy="75" r="4" fill="currentColor"/><path d="M30 42h60M110 37h31" stroke="currentColor" stroke-width="2"/></svg></div>
+            <div class="transport-card-bottom"><div><h3>Tricycle</h3><p>Track your trip in real time</p></div><span class="round-arrow">↗</span></div>
+          </button>
+          <div class="transport-card unavailable">
+            <div class="transport-card-top"><span class="transport-number">02</span><span class="status">COMING LATER</span></div>
+            <div class="transport-illustration muted-illustration"><span class="transport-emoji">🚌</span></div>
+            <div class="transport-card-bottom"><div><h3>Jeepney</h3><p>We're working on it</p></div><span class="lock-mark">⌁</span></div>
+          </div>
+          <div class="transport-card unavailable">
+            <div class="transport-card-top"><span class="transport-number">03</span><span class="status">COMING LATER</span></div>
+            <div class="transport-illustration muted-illustration"><span class="transport-emoji">🚍</span></div>
+            <div class="transport-card-bottom"><div><h3>Bus</h3><p>More routes, in time</p></div><span class="lock-mark">⌁</span></div>
+          </div>
+        </div>
+      </section>
+      <section class="local-note">
+        <div class="local-note-symbol">✳</div><div><div class="eyebrow">ROOTED IN THE COMMUNITY</div><h2>Starting close to home.</h2><p>FareTrack's first pilot area is Los Baños, Laguna. We're building around local routes and official fare information, because every community travels a little differently.</p></div><button class="text-button" data-page="about">Our approach <span>→</span></button>
+      </section>
+    </section>
+
+    <section class="page inner-page" id="page-setup">
+      <div class="page-intro"><button class="back-link" data-page="home">← Back home</button><div class="eyebrow">02 / RIDE SETUP</div><h1>Let's get you<br><em>on your way.</em></h1><p>A few details before we start tracking your tricycle journey.</p></div>
+      <div class="setup-layout">
+        <div class="setup-main">
+          <div class="form-section"><div class="form-heading"><span>01</span><div><h2>Your ride</h2><p>Choose the transport available in this pilot.</p></div></div><div class="selected-transport"><span class="selected-icon">✳</span><div><strong>Tricycle</strong><small>Available in Los Baños, Laguna</small></div><span class="selected-check">✓</span></div></div>
+          <div class="form-section"><div class="form-heading"><span>02</span><div><h2>Passenger category</h2><p>Select the category that applies to you.</p></div></div>
+            <div class="category-options">
+              <label class="category-option selected"><input type="radio" name="category" value="regular" checked><span class="category-icon">01</span><span><strong>Regular</strong><small>Standard passenger</small></span><span class="radio-indicator"></span></label>
+              <label class="category-option"><input type="radio" name="category" value="student"><span class="category-icon">02</span><span><strong>Student</strong><small>Subject to applicable eligibility rules</small></span><span class="radio-indicator"></span></label>
+              <label class="category-option"><input type="radio" name="category" value="senior"><span class="category-icon">03</span><span><strong>Senior citizen</strong><small>Subject to applicable eligibility rules</small></span><span class="radio-indicator"></span></label>
+              <label class="category-option"><input type="radio" name="category" value="pwd"><span class="category-icon">04</span><span><strong>Person with disability</strong><small>Subject to applicable eligibility rules</small></span><span class="radio-indicator"></span></label>
+            </div>
+            <p class="fine-print">Discounts will only be applied when supported by verified, applicable fare rules and eligibility requirements.</p>
+          </div>
+          <div class="form-section"><div class="form-heading"><span>03</span><div><h2>Location access</h2><p>Your browser's location permission is needed to measure the journey.</p></div></div><div class="permission-box"><span class="permission-icon">⌖</span><div><strong>Allow location while using the app</strong><p>GPS points are used to calculate distance during your active ride. Keep this page open while tracking.</p></div></div></div>
+          <button class="button button-dark button-wide" id="beginRide">Continue to tracking <span>↗</span></button>
+        </div>
+        <aside class="setup-aside"><div class="aside-kicker">YOUR PILOT AREA</div><div class="aside-map"><div class="mini-map-lines"></div><span class="mini-map-pin">✦</span><span class="mini-map-name">LOS BAÑOS</span><span class="mini-map-water">LAGUNA DE BAY</span></div><h3>Los Baños, Laguna</h3><p>FareTrack is currently configured for tricycle journeys in this pilot area.</p><div class="aside-divider"></div><div class="aside-detail"><span>TRANSPORT</span><strong>Tricycle</strong></div><div class="aside-detail"><span>TRACKING</span><strong>Live GPS</strong></div><div class="aside-detail"><span>FARE RULES</span><strong class="pending-text">Awaiting verification</strong></div></aside>
+      </div>
+    </section>
+
+    <section class="page inner-page" id="page-tracking">
+      <div class="tracking-header"><div><div class="eyebrow">03 / LIVE JOURNEY</div><h1>You're on your <em>way.</em></h1><p id="trackingStatus">Waiting for GPS location…</p></div><div class="tracking-live"><span class="live-dot"></span> TRACKING SESSION</div></div>
+      <div class="tracking-layout">
+        <div class="map-panel"><div id="rideMap"></div><div class="map-overlay-tag"><span class="live-dot"></span> LIVE MAP</div><div class="map-attribution-note">Map data © OpenStreetMap contributors</div></div>
+        <aside class="journey-panel"><div class="journey-panel-top"><span>YOUR JOURNEY</span><span id="rideClock">00:00</span></div><div class="metric-block"><span>DISTANCE TRAVELLED</span><strong id="distanceValue">0.00 <small>km</small></strong></div><div class="metric-block fare-metric"><span>FARE ESTIMATE</span><strong class="fare-pending" id="fareValue">Not available</strong><small>Official local fare rules have not yet been configured.</small></div><div class="journey-divider"></div><div class="journey-meta"><span>Transport</span><strong>Tricycle</strong></div><div class="journey-meta"><span>Passenger</span><strong id="trackingCategory">Regular</strong></div><div class="journey-meta"><span>Location</span><strong>Los Baños, Laguna</strong></div><div class="gps-status" id="gpsStatus"><span class="gps-indicator"></span> Waiting for GPS signal</div><button class="button button-stop" id="stopRide">Stop journey <span>■</span></button><p class="tracking-tip">Keep FareTrack open and your location turned on while travelling.</p></aside>
+      </div>
+    </section>
+
+    <section class="page inner-page" id="page-summary">
+      <div class="page-intro"><div class="eyebrow">04 / JOURNEY COMPLETE</div><h1>Journey <em>logged.</em></h1><p>Here's a quick look at the trip you just tracked.</p></div>
+      <div class="summary-card"><div class="summary-top"><div><span class="summary-label">YOUR TRIP</span><h2>Tricycle journey</h2><p>Los Baños, Laguna</p></div><div class="summary-stamp">FT<br><span>LOGGED</span></div></div><div class="summary-metrics"><div><span>DISTANCE</span><strong id="summaryDistance">0.00 km</strong></div><div><span>DURATION</span><strong id="summaryDuration">00:00</strong></div><div><span>PASSENGER</span><strong id="summaryCategory">Regular</strong></div></div><div class="summary-fare"><div><span>FARE CHECK</span><strong>Official fare unavailable</strong><p>Fare rules for this route have not yet been verified. No official fare has been calculated.</p></div><span class="fare-symbol">₱?</span></div><div class="summary-actions"><button class="button button-dark" data-page="setup">Track another ride ↗</button><button class="text-button" data-page="home">Return home →</button></div></div>
+    </section>
+
+    <section class="page inner-page" id="page-fare">
+      <div class="page-intro"><div class="eyebrow">05 / FARE GUIDE</div><h1>Know what goes<br><em>into your fare.</em></h1><p>Fare rules should be clear, local, and based on verified information.</p></div>
+      <div class="fare-guide-layout"><div class="fare-guide-main"><div class="notice-card"><span class="notice-icon">i</span><div><strong>Official fare information is being verified.</strong><p>We won't display a made-up fare table. FareTrack will publish local rates here once the applicable Los Baños fare ordinance or approved fare matrix has been confirmed.</p></div></div><h2>What we're checking</h2><div class="fare-check-list"><div><span>01</span><section><strong>Minimum or base fare</strong><p>The officially approved starting fare, if applicable.</p></section><b>Pending</b></div><div><span>02</span><section><strong>Distance or route charges</strong><p>Whether fares use distance, zones, fixed routes, or another local method.</p></section><b>Pending</b></div><div><span>03</span><section><strong>Passenger discounts</strong><p>Applicable discounts and the requirements for claiming them.</p></section><b>Pending</b></div><div><span>04</span><section><strong>Effective date and exceptions</strong><p>When the approved rates took effect and any special conditions.</p></section><b>Pending</b></div></div></div><aside class="fare-guide-aside"><div class="eyebrow">OUR PROMISE</div><div class="promise-mark">₱</div><h3>Accuracy over assumptions.</h3><p>FareTrack estimates should never be mistaken for an official fare unless they're calculated from verified, current local rules.</p><div class="aside-divider"></div><span class="aside-small">PILOT COVERAGE</span><strong>Los Baños, Laguna</strong><span class="aside-small">FIRST TRANSPORT MODE</span><strong>Tricycle</strong></aside></div>
+    </section>
+
+    <section class="page inner-page" id="page-about">
+      <div class="page-intro"><div class="eyebrow">06 / ABOUT FARETRACK</div><h1>Built around the<br><em>everyday biyahe.</em></h1><p>Public transportation is part of daily life. Understanding the journey should be easier, too.</p></div>
+      <div class="about-feature"><div class="about-big-number">01<span> / PH</span></div><div><div class="eyebrow">A COMMUNITY-FIRST PILOT</div><h2>Starting in Los Baños.<br>Designed to grow.</h2><p>FareTrack is a passenger-focused project that helps people track their public transportation journeys and understand how fares are determined. It does not book rides, connect passengers with drivers, or process payments.</p></div></div>
+      <div class="about-values"><div><span>01</span><h3>Passenger first</h3><p>Simple tools that help commuters feel more informed during everyday trips.</p></div><div><span>02</span><h3>Local by design</h3><p>Fare information should reflect the rules that actually apply in each community.</p></div><div><span>03</span><h3>Honest estimates</h3><p>We distinguish verified fare information from unavailable or incomplete data.</p></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#" data-page="home"><span class="brand-mark">✳</span><span class="brand-word">faretrack<span>.</span></span></a><span>Made for the journeys that move us.</span><span>LOS BAÑOS, LAGUNA · PHILIPPINES</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
