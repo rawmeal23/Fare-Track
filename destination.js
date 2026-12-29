@@ -7,6 +7,7 @@ const box = el(`<div class="form-section"><h2>Pickup and destination</h2>
   <p>Pickup: your current location when you start.</p>
   <p><label for="destination">Destination / listed route</label><br><select id="destination" style="width:100%;padding:12px;font:inherit"><option value="">Choose…</option></select></p>
   <p><label><input type="checkbox" id="specialTrip"> Special trip</label></p>
+  <p id="farePreview" aria-live="polite">Choose a destination to see the fare.</p>
   <div id="pinMap" style="height:260px" hidden></div><p id="pinStatus" hidden>Tap the map to pin your destination.</p></div>`);
 document.querySelector('#beginRide').before(box);
 const select = box.querySelector('#destination');
@@ -36,7 +37,7 @@ fareValue.after(note);
 const summaryTitle = document.querySelector('.summary-fare strong');
 const summaryText = document.querySelector('.summary-fare p');
 
-document.querySelector('#beginRide').addEventListener('click', () => {
+function showFare() {
   const id = select.value;
   const result = quote({
     routeId: id,
@@ -59,4 +60,8 @@ document.querySelector('#beginRide').addEventListener('click', () => {
   note.textContent = detail;
   summaryTitle.textContent = ok ? `Provisional fare: ${amount}` : 'Fare unavailable';
   summaryText.textContent = detail;
-});
+  box.querySelector('#farePreview').textContent = id ? `Fare: ${amount}. ${detail}` : 'Choose a destination to see the fare.';
+}
+box.addEventListener('change', showFare);
+document.querySelectorAll('input[name="category"]').forEach((input) => input.addEventListener('change', showFare));
+document.querySelector('#beginRide').addEventListener('click', showFare);
