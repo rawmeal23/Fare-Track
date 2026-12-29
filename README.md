@@ -54,4 +54,4 @@ npm test
 ```
 
 ## Destination and fare
-Pickup is your current location. Choose a listed route, or pin an unlisted destination (no fare). Fares are provisional (Ordinance 2026-2483). Changing destination mid-ride is not yet supported.
+Pickup is your current location. Choose a listed route, or pin an unlisted destination (no fare). Fares are provisional (Ordinance 2026-2483). The fare guide page shows the tariff; where two amounts are listed, the higher is shown. Changing destination mid-ride is not yet supported.

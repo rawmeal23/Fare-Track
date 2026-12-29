@@ -19,5 +19,5 @@ test('unavailable states', () => {
   assert.equal(reason({ category: 'vip' }), 'invalid_request');
   assert.equal(reason({ routeId: 'sp-irri' }), 'special_trip_only');
   assert.equal(reason({ category: 'pwd', tripType: 'special' }), 'discounted_special_not_listed');
-  assert.equal(reason({ routeId: 'crossing-umali' }), 'multiple_listed_amounts');
+  assert.equal(q({ routeId: 'crossing-umali' }).amount, '21.00');
 });
