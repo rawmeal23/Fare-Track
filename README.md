@@ -41,3 +41,14 @@ You can also use another local static web server. Do not open `index.html` direc
 
 ## Suggested next step
 Have the backend developer implement the API contract in `backend-prompt.md`, then connect the frontend to those endpoints in a dedicated `api.js` module. Keep tariff values server-managed and versioned.
+
+## Backend (in progress)
+
+`backend/` holds the tricycle fare lookup for Ordinance 2026-2483 (provisional amounts). It is not yet connected to the app, and there is no server or database.
+
+Run the tests (Node.js 18 or newer):
+
+```
+cd backend
+npm test
+```
